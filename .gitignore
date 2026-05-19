@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Generated reports
+.reports/
+evaluation/reports/
+
+# Per-experiment runtime logs (errors.log, progress.log) — recreated each run.
+*.log
+
+# Model artifacts
+.artifacts/
+ml/models/*.joblib
+ml/models/*.onnx
+ml/models/*.pkl
+
+# Notebooks
+notebooks/
+
+# Caches — `local/` is the per-experiment fallback, `global/` holds
+# deterministic baseline predictions (VG / CC / DTL) reused across runs.
+/.cache
+
+# Datasets live in controls-core — nothing local to ignore
+
+# dotenv
+.env
+.env.*
+
+# Claude
+/.claude/settings.local.json
+
+/.experiments
+
+# All bundled / drop-in services live under services/ — never committed.
+# Populate via `python scripts/install_services.py` (controls-core
+# variants + embedder), and by hand for VirtueGuard (services/virtue/).
+/.services
+
+# Datasets live in-tree but only the loaders + the inventory file are
+# tracked. Raw pulls, curated CSVs, the held-out test corpus, etc. all
+# stay out of git (16+ GB).
+/data/*
+!/data/data_loaders/
+!/data/DATASETS.md
+
+# Vendored third-party JS (plotly-basic.min.js, ~1 MB). Re-fetched by
+# `python scripts/install_services.py`; no reason to track minified
+# output in git.
+/models/vendor/

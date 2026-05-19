@@ -1,0 +1,56 @@
+[project]
+name = "ml-training"
+version = "0.1.0"
+description = "ML training and evaluation for AI security controls"
+requires-python = ">=3.14.3"
+dependencies = [
+    # CLI
+    "typer>=0.12",
+    "rich>=13.0",
+    "psutil>=5.9",
+    # Numeric / ML core
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    # Boosters used by the active classifier registry
+    "lightgbm>=4.6.0",
+    "xgboost>=3.2.0",
+    # ONNX-only artifact format (save: onnxmltools → ONNX; load: onnxruntime)
+    "onnxmltools>=1.13",
+    "onnxruntime>=1.17",
+    "tokenizers>=0.19",
+    # Embedder for the model2vec encoder
+    "model2vec>=0.3",
+]
+
+# This project does NOT import the controls_core Python package at
+# runtime. Rule-based detectors and DTLGuard are reached via the
+# controls-local-service named-pipe binary bundled under
+# ``services/controls-local-service-ml/`` (refresh with
+# ``python scripts/install_services.py``). The embedder ONNX is
+# bundled the same way under ``services/embedder/``.
+
+[project.optional-dependencies]
+# Sentence-transformer fine-tuning — only installed when an experiment
+# config opts in (currently no active config does).
+finetune = ["sentence-transformers>=3.0"]
+# CatBoost — soft-registered as classifier "CB"; factory returns None
+# without it. Activate by depending on this extra in a downstream env.
+catboost = ["catboost>=1.2.10"]
+
+[project.scripts]
+models = "models.cli.app:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["models*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: cold-loads heavy ML deps. Skip with `pytest -m 'not slow'`.",
+]

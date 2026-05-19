@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)"
+    ],
+    "deny": [
+      "Bash(rm *)",
+      "Bash(rm)",
+      "Bash(rmdir *)",
+      "Bash(rmdir)",
+      "Bash(del *)",
+      "Bash(rd *)",
+      "Bash(format*)",
+      "Bash(mkfs*)",
+      "Bash(dd *)",
+      "Bash(shred*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ]
+  }
+}
